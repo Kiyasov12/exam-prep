@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101225">
+  <title>Exam Prep — Подготовка к экзамену</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome"><span class="brand-mark">E</span><span>EXAM<span class="brand-light">PREP</span></span></a>
+      <span class="topbar-note">Платформа подготовки к экзаменам</span>
+    </header>
+
+    <section class="screen active" id="homeScreen">
+      <div class="hero">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ТВОЯ ПОДГОТОВКА НАЧИНАЕТСЯ ЗДЕСЬ</div>
+        <h1>Подготовься<br>к <span class="gradient-text">экзамену</span></h1>
+        <p class="hero-copy">Выбери дисциплину, проверь свои знания<br class="desktop-only"> и уверенно двигайся к результату.</p>
+      </div>
+      <div class="section-heading"><div><span class="section-kicker">ДИСЦИПЛИНЫ</span><h2>Выбери предмет</h2></div><span class="count-pill" id="subjectCount">1 предмет</span></div>
+      <div class="subjects-list" id="subjectsList"></div>
+      <button class="add-subject-button" id="showAddSubject">＋ Добавить дисциплину</button>
+      <section class="add-subject-panel" id="addSubjectPanel" hidden>
+        <div class="add-panel-heading"><div><span class="section-kicker">НОВАЯ ДИСЦИПЛИНА</span><h3>Создать предмет</h3></div><button class="close-panel" id="closeAddSubject" type="button" aria-label="Закрыть">✕</button></div>
+        <form id="addSubjectForm">
+          <label class="field-label" for="newSubjectName">Название дисциплины</label>
+          <input class="text-field" id="newSubjectName" maxlength="70" placeholder="Например: Основы электротехники" required>
+          <label class="field-label" for="newSubjectIcon">Эмодзи для карточки</label>
+          <input class="text-field icon-field" id="newSubjectIcon" maxlength="4" value="📚" placeholder="📚">
+          <label class="field-label" for="questionFile">Файл с вопросами</label>
+          <input class="file-field" id="questionFile" type="file" accept=".docx,.txt,.json" required>
+          <p class="file-help">Поддерживаются Word (.docx), текст (.txt) с метками &lt;q&gt;, &lt;+a&gt;, &lt;a&gt; и JSON.</p>
+          <div class="file-status" id="fileStatus" aria-live="polite"></div>
+          <button class="start-button" id="createSubjectButton" type="submit">Создать дисциплину <span>＋</span></button>
+        </form>
+      </section>
+      <div class="home-foot"><span class="foot-line"></span><span>УЧИСЬ В СВОЁМ ТЕМПЕ</span><span class="foot-line"></span></div>
+    </section>
+
+    <section class="screen" id="settingsScreen">
+      <button class="back-link" data-go="homeScreen">← На главную</button>
+      <div class="settings-head"><span class="subject-icon large" id="settingsSubjectIcon">🔥</span><div><span class="section-kicker">НАСТРОЙКИ ТЕСТА</span><h2 id="settingsSubjectName">Пожарная безопасность</h2><p>Настрой тест под себя и начинай.</p></div></div>
+      <div class="settings-panel">
+        <div class="setting-block"><div class="setting-title"><div><strong>Количество вопросов</strong><small>Сколько вопросов будет в тесте</small></div><span class="setting-symbol">☷</span></div>
+          <div class="choice-row" id="questionChoices"><button class="choice" data-count="10">10</button><button class="choice" data-count="20">20</button><button class="choice" data-count="50">50</button><button class="choice selected" data-count="all">Все</button></div>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-block"><div class="setting-title"><div><strong>Таймер на вопрос</strong><small>0 = без ограничения времени</small></div><span class="setting-symbol">◷</span></div>
+          <div class="choice-row" id="timerChoices"><button class="choice selected" data-time="0">Выкл</button><button class="choice" data-time="10">10 сек</button><button class="choice" data-time="20">20 сек</button><button class="choice" data-time="30">30 сек</button><button class="choice" data-time="60">60 сек</button></div>
+        </div>
+        <button class="start-button" id="startQuiz">Начать тест <span>→</span></button>
+      </div>
+      <p class="settings-hint">Вопросы и правильные ответы взяты из загруженного учебного файла.</p>
+    </section>
+
+    <section class="screen" id="quizScreen">
+      <div class="quiz-top"><button class="back-link" id="exitQuiz">✕ Выйти</button><div class="quiz-progress-label"><span id="progressText">Вопрос 1 из 10</span><span id="progressPercent">10%</span></div></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="quiz-meta"><span class="question-tag">ВОПРОС <b id="questionNumber">01</b></span><span class="timer-pill" id="timerPill" hidden>◷ <b id="timerValue">20</b> сек</span></div>
+      <div class="question-card"><h2 id="questionText">Текст вопроса</h2><p class="choose-hint">Выбери один правильный ответ</p><div class="answers-list" id="answersList"></div><div class="feedback" id="feedback" hidden></div></div>
+      <div class="quiz-bottom"><span class="answered-count" id="answeredCount">Отвечено: 0</span><button class="next-button" id="nextQuestion" disabled>Следующий вопрос <span>→</span></button></div>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <div class="result-hero"><div class="result-icon" id="resultIcon">🏆</div><span class="section-kicker">ТЕСТ ЗАВЕРШЁН</span><h1 id="resultTitle">Отличная работа!</h1><p id="resultSubtitle">Вот твой результат</p><div class="score-circle" id="scoreCircle"><strong id="scorePercent">0%</strong><small>правильных ответов</small></div></div>
+      <div class="result-stats"><div class="stat-card"><span class="stat-dot green"></span><strong id="correctCount">0</strong><small>Верно</small></div><div class="stat-card"><span class="stat-dot red"></span><strong id="wrongCount">0</strong><small>Неверно</small></div><div class="stat-card"><span class="stat-dot amber"></span><strong id="skippedCount">0</strong><small>Пропущено</small></div></div>
+      <div class="time-card"><span>⏱</span><div><small>Время прохождения</small><strong id="elapsedTime">00:00</strong></div></div>
+      <div class="result-actions"><button class="start-button" id="retryQuiz">↻ Пройти ещё раз</button><button class="secondary-button" data-go="homeScreen">← Вернуться в меню</button></div>
+    </section>
+    <footer class="site-footer">EXAM PREP <span>·</span> ПОДГОТОВКА К ЭКЗАМЕНАМ</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
